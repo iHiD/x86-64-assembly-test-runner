@@ -9,3 +9,5 @@ tests/
 bin/run-in-docker.sh
 bin/run-tests-in-docker.sh
 bin/run-tests.sh
+program-tests/
+bin/run-program-tests.sh

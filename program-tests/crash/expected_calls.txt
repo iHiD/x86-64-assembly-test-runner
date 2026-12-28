@@ -1,0 +1,6 @@
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors
+program_started	0
+move	8
+@error_raised	runtime	15	SIGSEGV	Segmentation fault at address 0x0	file	main.asm
+@error_frame_added	15	main.asm	read_nothing
+@error_frame_added	9	main.asm	solution

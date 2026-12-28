@@ -1,0 +1,77 @@
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.executed_lines
+program_started	0
+@line_started	14
+@line_started	15
+@variable_changed	15	ebx	0
+@line_started	16
+can_move	16
+@variable_changed	16	eax	1
+@line_started	17
+@variable_changed	17	flags	----
+@line_started	18
+@line_started	19
+move	19
+@line_started	20
+@variable_changed	20	edi	0
+@line_started	21
+@line_started	35
+@variable_changed	35	eax	0
+@line_started	36
+@line_started	22
+@variable_changed	22	ebx	1
+@variable_changed	22	flags	----
+@line_started	23
+@variable_changed	23	flags	S-C-
+@line_started	24
+@line_started	16
+can_move	16
+@variable_changed	16	eax	1
+@line_started	17
+@variable_changed	17	flags	----
+@line_started	18
+@line_started	19
+move	19
+@line_started	20
+@variable_changed	20	edi	1
+@line_started	21
+@line_started	35
+@variable_changed	35	eax	2
+@line_started	36
+@line_started	22
+@variable_changed	22	ebx	2
+@variable_changed	22	flags	----
+@line_started	23
+@variable_changed	23	flags	S-C-
+@line_started	24
+@line_started	16
+can_move	16
+@variable_changed	16	eax	1
+@line_started	17
+@variable_changed	17	flags	----
+@line_started	18
+@line_started	19
+move	19
+@line_started	20
+@variable_changed	20	edi	2
+@line_started	21
+@line_started	35
+@variable_changed	35	eax	4
+@line_started	36
+@line_started	22
+@variable_changed	22	ebx	3
+@variable_changed	22	flags	----
+@line_started	23
+@variable_changed	23	flags	-Z--
+@line_started	24
+@line_started	26
+@variable_changed	26	moves	3
+@line_started	27
+@variable_changed	27	pair	{1, 5}
+@line_started	28
+@line_started	29
+@variable_changed	29	al	7
+@line_started	30
+@variable_changed	30	rcx	3
+@line_started	31
+@variable_changed	31	rbx	1
+@line_started	32

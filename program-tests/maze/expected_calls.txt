@@ -1,5 +1,21 @@
-@launched	tests.results_per_test	tests.task_ids	programs.stdout
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.executed_lines
 program_started	0
+@line_started	13
+@variable_changed	13	flags	----
+@line_started	15
 move	15
+@line_started	16
 can_move	16
+@variable_changed	16	eax	1
+@line_started	17
+@variable_changed	17	flags	----
+@line_started	18
+@line_started	19
 turn_left	19
+@line_started	22
+@variable_changed	22	rdi	<address>
+@line_started	23
+@variable_changed	23	rax	0
+@line_started	25
+@variable_changed	25	flags	----
+@line_started	26

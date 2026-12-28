@@ -1,0 +1,5 @@
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors
+program_started	0
+move	8
+@error_raised	runtime	12	SIGFPE	Division by zero	file	main.asm
+@error_frame_added	12	main.asm	solution

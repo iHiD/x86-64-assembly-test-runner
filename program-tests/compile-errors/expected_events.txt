@@ -1,0 +1,5 @@
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors
+@error_raised	compile	9		invalid combination of opcode and operands	file	main.asm	raw	main.asm:9: error: invalid combination of opcode and operands
+@error_raised	compile	10		invalid combination of opcode and operands	file	main.asm	raw	main.asm:10: error: invalid combination of opcode and operands\nmain.asm:5: ... from macro `bump' defined here
+@error_frame_added	5	main.asm	bump
+@error_raised	compile	11		symbol `nowhere' not defined	file	main.asm	raw	main.asm:11: error: symbol `nowhere' not defined

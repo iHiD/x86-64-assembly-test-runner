@@ -2,6 +2,12 @@ FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0
 RUN apk add --no-cache coreutils gcc libc-dev make nasm python3
 WORKDIR /opt/test-runner
 COPY bin/run.sh bin/build-program.sh bin/run-program.sh bin/
+COPY program-support/ program-support/
 COPY process_results.py ./
 COPY debug.mac ./
+
+# The runner's files that bin/build-program.sh links into every program are built once, here.
+RUN for source in program-support/*.c; do \
+        gcc -c -g -O2 -Wall -Wextra -fPIE -o "${source%.c}.o" "${source}" || exit 1; \
+    done
 ENTRYPOINT ["/opt/test-runner/bin/run.sh"]

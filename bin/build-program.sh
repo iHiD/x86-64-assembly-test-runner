@@ -19,8 +19,11 @@ if [ -z "$1" ]; then
 fi
 
 if [ -n "${INTEROP_CALLS:-}" ]; then
-    printf '@launched\ttests.results_per_test\ttests.task_ids\tprograms.stdout\n' > "${INTEROP_CALLS}"
+    printf '@launched\ttests.results_per_test\ttests.task_ids\tprograms.stdout\tprograms.stdout_per_line\n' > "${INTEROP_CALLS}"
 fi
+
+runner_dir=$(cd "$(dirname "$0")/.." && pwd)
+support_dir="${runner_dir}/program-support"
 
 cd "$1" || exit 1
 
@@ -30,4 +33,8 @@ for file in *.asm; do
 done
 
 # NASM's object files don't say whether the stack may hold code, and the linker warns unless it is told.
-exec gcc -g -Wall -Wextra -Wl,-z,noexecstack -o program *.o *.c
+# The student's calls to printf, puts, putchar and write go to program-support/worlds_stdout.c,
+# which sends what they print to the caller with the line of the call.
+exec gcc -g -Wall -Wextra -Wl,-z,noexecstack \
+    -Wl,--wrap=printf,--wrap=puts,--wrap=putchar,--wrap=write \
+    -o program *.o *.c "${support_dir}/worlds_stdout.o"

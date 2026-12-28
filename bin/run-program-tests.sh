@@ -38,7 +38,7 @@ run_program() {
     (
         exec 3< "${work_dir}/calls" 4> "${work_dir}/replies"
         while IFS= read -r call <&3; do
-            echo "${call}" >> "${work_dir}/received"
+            printf '%s\n' "${call}" >> "${work_dir}/received"
             case "${call}" in @*) continue ;; esac
             case "${call}" in
                 program_started*) printf 'ok\n' >&4 ;;
@@ -50,8 +50,15 @@ run_program() {
 
     wait "${program}"
     program_exit_code=$?
-    kill "${caller}" 2> /dev/null
+    # The caller may still be reading what the program sent. Opening a pipe to read and write doesn't wait,
+    # and lets the caller's own opens finish if the program never opened the pipes.
+    # The caller then reads to the end of the calls, and is stopped if it takes too long.
+    exec 5<> "${work_dir}/calls" 6<> "${work_dir}/replies"
+    exec 5>&- 6>&-
+    (sleep 10; kill "${caller}" 2> /dev/null) &
+    timer=$!
     wait "${caller}" 2> /dev/null
+    kill "${timer}" 2> /dev/null
 }
 
 check() {
@@ -72,16 +79,17 @@ echo "maze: comparing the calls to expected_calls.txt"
 run_program 'ok\ttrue'
 diff "${work_dir}/received" program-tests/maze/expected_calls.txt || exit_code=1
 check "maze: exit code" "${program_exit_code}" 0
-check "maze: output" "$(cat "${work_dir}/output")" "Finished"
+# The program's puts comes as an event, so nothing reaches its output.
+check "maze: output" "$(cat "${work_dir}/output")" ""
 
 echo "maze: a failed call stops the program"
 run_program 'error\tYou walked into a wall'
-check "maze, failed call: calls" "$(tr '\n\t' ', ' < "${work_dir}/received")" "@launched tests.results_per_test tests.task_ids programs.stdout,program_started 0,move 15,"
+check "maze, failed call: calls" "$(tr '\n\t' ', ' < "${work_dir}/received")" "@launched tests.results_per_test tests.task_ids programs.stdout programs.stdout_per_line,program_started 0,move 15,"
 check "maze, failed call: exit code" "${program_exit_code}" 1
 
 echo "maze: a done reply ends the program"
 run_program 'done'
-check "maze, done: calls" "$(tr '\n\t' ', ' < "${work_dir}/received")" "@launched tests.results_per_test tests.task_ids programs.stdout,program_started 0,move 15,"
+check "maze, done: calls" "$(tr '\n\t' ', ' < "${work_dir}/received")" "@launched tests.results_per_test tests.task_ids programs.stdout programs.stdout_per_line,program_started 0,move 15,"
 check "maze, done: exit code" "${program_exit_code}" 0
 
 echo "does-not-assemble: the assembler's error and exit code come back from the build"
@@ -100,6 +108,13 @@ grep -q "Run bin/build-program.sh first" "${work_dir}/output" || {
     echo "does-not-assemble: the output doesn't say that the program wasn't built"
     exit_code=1
 }
+
+echo "prints: each print to stdout comes as an event with its line"
+build_program program-tests/prints
+check "prints: build exit code" "${build_exit_code}" 0
+run_program 'ok'
+diff "${work_dir}/received" program-tests/prints/expected_calls.txt || exit_code=1
+check "prints: output" "$(cat "${work_dir}/output")" "plain"
 
 rm -r "${work_dir}"
 exit ${exit_code}

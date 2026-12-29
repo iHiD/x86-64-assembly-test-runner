@@ -1,4 +1,4 @@
-@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.executed_lines
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors	programs.stdout_per_line	programs.executed_lines
 program_started	0
 @line_started	13
 @variable_changed	13	flags	----
@@ -15,7 +15,8 @@ turn_left	19
 @line_started	22
 @variable_changed	22	rdi	<address>
 @line_started	23
-@variable_changed	23	rax	0
+@stdout_written	23	Finished\n
+@variable_changed	23	rax	9
 @line_started	25
 @variable_changed	25	flags	----
 @line_started	26

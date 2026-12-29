@@ -1,0 +1,3 @@
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors
+@error_raised	syntax	5		instruction expected, found `movv eax'	file	main.asm	raw	main.asm:5: error: instruction expected, found `movv eax'
+@error_raised	syntax	6		comma, colon, decorator or end of line expected after operand	file	main.asm	raw	main.asm:6: error: comma, colon, decorator or end of line expected after operand

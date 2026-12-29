@@ -1,0 +1,2 @@
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors
+@error_raised	compile	9		relocation R_X86_64_32S against `.data' can not be used when making a PIE object; recompile with -fPIE	file	main.asm	raw	ld: main.o: relocation R_X86_64_32S against `.data' can not be used when making a PIE object; recompile with -fPIE

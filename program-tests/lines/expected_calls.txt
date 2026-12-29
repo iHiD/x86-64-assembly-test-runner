@@ -1,4 +1,4 @@
-@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.executed_lines
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors	programs.stdout_per_line	programs.executed_lines
 program_started	0
 @line_started	14
 @line_started	15

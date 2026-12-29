@@ -1,2 +1,2 @@
-@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors	programs.stdout_per_line
 @error_raised	compile	7		undefined reference to `fly'	file	main.asm	raw	main.asm:7:(.text+0x5): undefined reference to `fly'

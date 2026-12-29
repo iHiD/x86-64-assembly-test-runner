@@ -1,5 +1,14 @@
-@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors	programs.stdout_per_line	programs.executed_lines
 program_started	0
+@line_started	7
+@variable_changed	7	flags	----
+@line_started	8
 move	8
+@line_started	9
+@variable_changed	9	eax	10
+@line_started	10
+@variable_changed	10	flags	-Z--
+@line_started	11
+@line_started	12
 @error_raised	runtime	12	SIGFPE	Division by zero	file	main.asm
 @error_frame_added	12	main.asm	solution

@@ -1,0 +1,53 @@
+@launched	tests.results_per_test	tests.task_ids	programs.stdout	programs.structured_errors	programs.stdout_per_line	programs.executed_lines
+program_started	0
+@line_started	18
+@variable_changed	18	flags	----
+@line_started	19
+@variable_changed	19	rdi	<address>
+@line_started	20
+@variable_changed	20	esi	1
+@line_started	21
+@variable_changed	21	eax	0
+@variable_changed	21	flags	-Z--
+@line_started	22
+@stdout_written	22	one 1\n
+@variable_changed	22	rax	6
+@line_started	23
+@variable_changed	23	rdi	<address>
+@line_started	24
+@stdout_written	24	two\tlines\nand a back\\slash\n
+@variable_changed	24	rax	27
+@line_started	25
+@variable_changed	25	edi	113
+@line_started	26
+@stdout_written	26	q
+@variable_changed	26	rax	113
+@line_started	27
+move	27
+@line_started	28
+@variable_changed	28	rdi	<address>
+@line_started	29
+@stdout_written	29	!\n
+@variable_changed	29	rax	2
+@line_started	30
+@variable_changed	30	edi	1
+@line_started	31
+@variable_changed	31	rsi	<address>
+@line_started	32
+@variable_changed	32	edx	8
+@line_started	33
+@stdout_written	33	written\n
+@variable_changed	33	rax	8
+@line_started	34
+@variable_changed	34	eax	1
+@line_started	35
+@variable_changed	35	edi	1
+@line_started	36
+@variable_changed	36	rsi	<address>
+@line_started	37
+@variable_changed	37	edx	6
+@line_started	38
+@variable_changed	38	rax	6
+@line_started	39
+@variable_changed	39	flags	----
+@line_started	40
